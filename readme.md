@@ -13,6 +13,8 @@ This repository is the actively maintained continuation of the original project 
 1. **Settings → Marketplace → Custom repositories**
 2. Select "Add from link" top right.
 3. **Github link** `https://github.com/paulvha/homeassistant_sps30`
+3. Search for **Sensirion SPS30** in Marketplace and install
+4. Restart Home Assistant
 
 Future :
 2. Add:
@@ -102,6 +104,11 @@ Scan for the device:
 ```
 
 Expected address for SPS30: **0x69**.
+
+## versioning
+
+### Version 1.0.0.  December 2026
+ * Initial version
 
 ## Credits
 

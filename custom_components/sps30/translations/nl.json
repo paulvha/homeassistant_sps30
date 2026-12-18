@@ -1,0 +1,87 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sensirion SPS30 instellen",
+        "description": "Vul de I2C-bus en het I2C-adres van de SPS30 in.",
+        "data": {
+          "i2c_bus": "I2C-bus",
+          "addr": "I2C-adres",
+          "scan_interval": "Meetinterval (seconden)"
+        },
+        "data_description": {
+          "i2c_bus": "Nummer van de I2C-bus (bijv. 1 of 2 voor /dev/i2c-2).",
+          "addr": "7-bits I2C-adres in hexadecimaal of decimaal (standaard 0x69).",
+          "scan_interval": "Aantal seconden tussen metingen (minimaal 2, standaard 30)"
+        }
+      }
+    },
+    "error": {
+      "invalid_address": "Ongeldig I2C-adres. Gebruik een waarde tussen 0x03 en 0x77.",
+      "cannot_connect": "Kan geen geldige meting lezen van de SPS30 op deze bus en dit adres.",
+      "unknown": "Onverwachte fout bij het verbinden met de SPS30."
+    },
+    "abort": {
+      "already_configured": "Deze SPS30 (bus en adres) is al geconfigureerd."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "mass_pm1": {
+        "name": "Massa PM1.0"
+      },
+      "mass_pm2": {
+        "name": "Massa PM2.5"
+      },
+      "mass_pm4": {
+        "name": "Massa PM4.0"
+      },
+      "mass_pm10": {
+        "name": "Massa PM10"
+      },
+      "num_pm0": {
+        "name": "Aantal PM0.5"
+      },
+      "num_pm1": {
+        "name": "Aantal PM1.0"
+      },
+      "num_pm2": {
+        "name": "Aantal PM2.5"
+      },
+      "num_pm4": {
+        "name": "Aantal PM4.0"
+      },
+      "num_pm10": {
+        "name": "Aantal PM10"
+      },
+      "typ_particle_size": {
+        "name": "Typische deeltjesgrootte"
+      },
+      "status_register": {
+        "name": "Statusregister"
+      }
+    },
+    "button": {
+      "start_fan_cleaning": {
+        "name": "Ventilator reinigen"
+      },
+      "clear_status_register": {
+        "name": "Statusregister wissen"
+      },
+      "reset": {
+        "name": "SPS30 resetten"
+      }
+    },
+    "binary_sensor": {
+      "speed_warning": {
+        "name": "Toerentalwaarschuwing"
+      },
+      "laser_error": {
+        "name": "Laserfout"
+      },
+      "fan_error": {
+        "name": "Ventilatorfout"
+      }
+    }
+  }
+}

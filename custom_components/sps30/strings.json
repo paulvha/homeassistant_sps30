@@ -1,0 +1,100 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up Sensirion SPS30",
+        "description": "Enter the I2C bus, I2C address, and scan interval for the SPS30.",
+        "data": {
+          "i2c_bus": "I2C bus",
+          "addr": "I2C address",
+          "scan_interval": "Scan interval (seconds)"
+        },
+        "data_description": {
+          "i2c_bus": "I2C bus number (e.g. 1 or 2 for /dev/i2c-2).",
+          "addr": "7-bit I2C address in hexadecimal or decimal (default 0x69).",
+          "scan_interval": "Seconds between measurements (minimum 2, default 30)."
+        }
+      }
+    },
+    "error": {
+      "invalid_address": "Invalid I2C address. Enter a value between 0x03 and 0x77.",
+      "cannot_connect": "Could not read valid data from the SPS30 on this bus and address.",
+      "unknown": "Unexpected error while connecting to the SPS30."
+    },
+    "abort": {
+      "already_configured": "This SPS30 (bus and address) is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configure SPS30 options",
+        "data": {
+          "scan_interval": "Scan interval (seconds)"
+        },
+        "data_description": {
+          "scan_interval": "Seconds between measurements (minimum 2, default 30)."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "mass_pm1": {
+        "name": "Mass PM1.0"
+      },
+      "mass_pm2": {
+        "name": "Mass PM2.5"
+      },
+      "mass_pm4": {
+        "name": "Mass PM4.0"
+      },
+      "mass_pm10": {
+        "name": "Mass PM10"
+      },
+      "num_pm0": {
+        "name": "Number PM0.5"
+      },
+      "num_pm1": {
+        "name": "Number PM1.0"
+      },
+      "num_pm2": {
+        "name": "Number PM2.5"
+      },
+      "num_pm4": {
+        "name": "Number PM4.0"
+      },
+      "num_pm10": {
+        "name": "Number PM10"
+      },
+      "typ_particle_size": {
+        "name": "Typical particle size"
+      },
+      "status_register": {
+        "name": "Status register"
+      }
+    },
+    "button": {
+      "start_fan_cleaning": {
+        "name": "Start fan cleaning"
+      },
+      "clear_status_register": {
+        "name": "Clear status register"
+      },
+      "reset": {
+        "name": "Reset SPS30"
+      }
+    },
+    "binary_sensor": {
+      "speed_warning": {
+        "name": "Fan speed warning"
+      },
+      "laser_error": {
+        "name": "Laser error"
+      },
+      "fan_error": {
+        "name": "Fan error"
+      }
+    }
+  }
+}

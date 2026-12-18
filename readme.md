@@ -16,13 +16,6 @@ This repository is the actively maintained continuation of the original project 
 3. Search for **Sensirion SPS30** in Marketplace and install
 4. Restart Home Assistant
 
-Future :
-2. Add:
-   - **URL:** `https://github.com/paulvha/homeassistant_sps30`
-   - **Type:** Integration
-3. Search for **Sensirion SPS30** and install
-4. Restart Home Assistant
-
 ### Manual
 
 Copy `custom_components/sps30/` into your Home Assistant `custom_components` directory and restart.
@@ -40,23 +33,23 @@ The integration creates one **device** with the sensor, buttons and binary senso
 
 | Entity | Description |
 |--------|-------------|
-| **v_Num0** | Number PM0.5 concentration #/cm3 0.3 to 0.5 μm |
-| **v_Num1** | Number PM1.0 concentration #/cm3 0.3 to 1.0 μm |
-| **v_Num2** | Number PM2.5 concentration #/cm3 0.3 to 2.5 μm |
-| **v_Num4** | Number PM4.0 concentration #/cm3 0.3 to 4.0 μm |
-| **v_Num10** | Number PM10  concentration #/cm3 0.3 to 10.0 μm |
-| **v_Mass1** | Mass PM1 concentration μg/m3 0.3 to 0.5 μm |
-| **v_Mass2** | Mass PM2.5 concentration μg/m3 0.3 to 0.5 μm |
-| **v_Mass4** | Mass PM4.0 concentration μg/m3 0.3 to 0.5 μm |
-| **v_Mass10** | Mass PM10 concentration μg/m3 0.3 to 0.5 μm |
-| **v_TypParticleSize** | average particle diameter in nm |
-| **start_fan_cleaning** | button start fan cleaning |
-| **clear_status_register** | button to clear status register |
-| **reset** | button to reset sps30 |
-| **Status register** | value from status register |
-| **Fan speed warning** | warning from status register |
-| **Laser error** | error from status register |
-| **Fan error** | error from status register |
+| **v_Num0** | Number PM0.5 concentration #/cm3 -- 0.3 to 0.5 μm |
+| **v_Num1** | Number PM1.0 concentration #/cm3 -- 0.3 to 1.0 μm |
+| **v_Num2** | Number PM2.5 concentration #/cm3 -- 0.3 to 2.5 μm |
+| **v_Num4** | Number PM4.0 concentration #/cm3 -- 0.3 to 4.0 μm |
+| **v_Num10** | Number PM10  concentration #/cm3 -- 0.3 to 10.0 μm |
+| **v_Mass1** | Mass PM1 concentration μg/m3 -- 0.3 to 0.5 μm |
+| **v_Mass2** | Mass PM2.5 concentration μg/m3 -- 0.3 to 0.5 μm |
+| **v_Mass4** | Mass PM4.0 concentration μg/m3 -- 0.3 to 0.5 μm |
+| **v_Mass10** | Mass PM10 concentration μg/m3 -- 0.3 to 0.5 μm |
+| **v_TypParticleSize** | Average particle diameter in nm |
+| **start_fan_cleaning** | Button to start fan cleaning |
+| **clear_status_register** | Button to clear status register |
+| **reset** | Button to reset sps30 |
+| **Status register** | Value from status register |
+| **Fan speed warning** | Warning from status register |
+| **Laser error** | Error from status register |
+| **Fan error** | Error from status register |
 
 ## Wiring
 Sensor

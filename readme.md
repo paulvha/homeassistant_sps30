@@ -1,6 +1,6 @@
-# Sensirion SPS30 for Home Assistant
+# Sensirion SPS30 for Home Assistant on Raspberry Pi
 
-Monitor the [Sensirion SPS30](https://sensirion.com/products/catalog/SPS30)) in Home Assistant.
+Monitor the [Sensirion SPS30](https://sensirion.com/products/catalog/SPS30) in Home Assistant.
 
 UI config flow · proper device with associated entities · clear sensor name
 
@@ -75,7 +75,7 @@ Sensor
 | **1 Supply voltage 5V**| 5V / VDD |
 | **2 I2C serial data input / output** | SDA |
 | **3 I2C serial clock input** | SCL |
-| **4 Interface select** | I2C: GND |
+| **4 Interface select** | GND |
 | **5 Ground** | GND |
 
 In case the I2C is NOT connect to GPIO2 / GPIO3, SDA and SCL both need 10K pull-up resistors to 3v3.
@@ -112,3 +112,4 @@ Expected address for SPS30: **0x69**.
 ## License
 
 MIT
+

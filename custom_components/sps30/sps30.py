@@ -214,11 +214,6 @@ class SPS30:
 
         return f"{data[0]}.{data[1]}"
 
-    def start_fan_cleaning(self) -> None:
-        """Start manual fan cleaning (takes about 10 seconds)."""
-        self.open()
-        self.write_sps30(I2C_START_FAN_CLEANING)
-
     def read_status_register(self) -> int | None:
         """Read the 32-bit Device Status Register."""
         self.open()
@@ -229,6 +224,12 @@ class SPS30:
         if data is None:
             return None
         return (data[0] << 24) | (data[1] << 16) | (data[3] << 8) | data[4]
+
+    #Button functions
+    def start_fan_cleaning(self) -> None:
+        """Start manual fan cleaning (takes about 10 seconds)."""
+        self.open()
+        self.write_sps30(I2C_START_FAN_CLEANING)
 
     def clear_status_register(self) -> None:
         """Clear latched flags in the Device Status Register."""
@@ -262,6 +263,7 @@ class SPS30:
                 )
             )
             value = struct.unpack(">f", raw_bytes)[0]
+            
             parsed[name] = round(value, 3)
         return parsed
 

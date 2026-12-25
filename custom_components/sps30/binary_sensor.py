@@ -48,6 +48,13 @@ BINARY_SENSORS: tuple[SPS30BinarySensorEntityDescription, ...] = (
         device_class=BinarySensorDeviceClass.PROBLEM,
         entity_category=EntityCategory.DIAGNOSTIC,
     ),
+    SPS30BinarySensorEntityDescription(
+        key="started",
+        translation_key="started",
+        data_key="started",
+        device_class=BinarySensorDeviceClass.PROBLEM,
+        entity_category=EntityCategory.DIAGNOSTIC,
+    ),
 )
 
 

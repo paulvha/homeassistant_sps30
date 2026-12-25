@@ -23,9 +23,6 @@ from .sps30 import SPS30
 
 _LOGGER = logging.getLogger(__name__)
 
-DEFAULT_SCAN_INTERVAL = 30
-
-
 class SPS30Coordinator(DataUpdateCoordinator[dict[str, Any]]):
     """Coordinate polling of the SPS30 sensor via the executor."""
 
@@ -36,6 +33,7 @@ class SPS30Coordinator(DataUpdateCoordinator[dict[str, Any]]):
                 entry.data.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL),
             )
         )
+        _LOGGER.debug("Coordinator starting with scan_interval: %s (options=%s, data=%s)", scan_interval, entry.options, entry.data)
         super().__init__(
             hass,
             _LOGGER,
@@ -58,7 +56,11 @@ class SPS30Coordinator(DataUpdateCoordinator[dict[str, Any]]):
     def close_bus(self) -> None:
         """Stop measurement and close the I2C bus (blocking)."""
         self.reader.close()
-        
+
+    def stop_sensor(self) -> None:
+        """Stop measurement NOT close I2C bus."""
+        self.reader.stop_measurement()
+                
     def start_fan_cleaning(self) -> None:
         """Trigger manual fan cleaning on the SPS30 (blocking)."""
         self.reader.start_fan_cleaning()

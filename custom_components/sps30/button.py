@@ -49,6 +49,13 @@ BUTTONS: tuple[SPS30ButtonEntityDescription, ...] = (
         entity_category=EntityCategory.CONFIG,
         press_fn=lambda c: c.reset_device(),
     ),
+    SPS30ButtonEntityDescription(
+        key="stop_sensor",
+        translation_key="stop_sensor",
+        icon="mdi:stop",
+        entity_category=EntityCategory.CONFIG,
+        press_fn=lambda c: c.stop_sensor(),         # not closing bus
+    ),
 )
 
 

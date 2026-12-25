@@ -82,7 +82,10 @@
         "name": "Clear status register"
       },
       "reset": {
-        "name": "Reset SPS30"
+        "name": "Reset / restart"
+      },
+      "stop_sensor": {
+        "name": "Stop Sensor"
       }
     },
     "binary_sensor": {
@@ -94,6 +97,9 @@
       },
       "fan_error": {
         "name": "Fan error"
+      },
+      "started": {
+        "name": "started"
       }
     }
   }

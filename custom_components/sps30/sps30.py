@@ -88,7 +88,9 @@ class SPS30:
         self.addr = addr
         self._i2c_bus = i2c_bus
         self._bus: Any | None = None
-        
+        self._started = False               # to prevent IO errors after stop measurement
+        self.result: dict[str, Any] = {}         # to prevent IO errors after stop measurement
+                
     # SMB bus functions
     def open(self) -> None:
         """Open the I2C bus. Blocking; call from an executor.
@@ -150,10 +152,12 @@ class SPS30:
         data.append(self._crc_calc(data[2:4]))
         self.write_sps30(data)
         sleep(1)
+        self._started = True
 
     def stop_measurement(self) -> None:
         """Stop active measurement without closing the I2C bus."""
         self.write_sps30(I2C_STOP_MEASUREMENT)
+        self._started = False
         
     def read_data_ready_flag(self) -> bool: 
         """ check that data is ready """
@@ -165,6 +169,11 @@ class SPS30:
                    
     def read(self) -> dict[str, Any]:
         """Read all values and return a parsed dict."""
+        if self._started == False:
+            result1 = self.result.copy()
+            result1["started"] = True     # indicate problem
+            return result1
+        
         if not self.read_data_ready_flag():
             return {}
         
@@ -173,16 +182,18 @@ class SPS30:
             _LOGGER.debug("error during reading")
             return {}
 
-        result: dict[str, Any] = {}
-        result.update(self._parse_float_blocks(data[:24], MASS_CATEGORIES))
-        result.update(self._parse_float_blocks(data[24:54], COUNT_CATEGORIES))
-        result.update(self._parse_float_blocks(data[54:60], ("v_TypParticleSize",)))
+        self.result = {}
+        self.result.update(self._parse_float_blocks(data[:24], MASS_CATEGORIES))
+        self.result.update(self._parse_float_blocks(data[24:54], COUNT_CATEGORIES))
+        self.result.update(self._parse_float_blocks(data[54:60], ("v_TypParticleSize",)))
         
         status = self.read_status_register()
         if status is not None:
-            result["v_StatusRegister"] = f"0x{status:08X}"
-            result.update(self.decode_status_register(status))
-        return result
+            self.result["v_StatusRegister"] = f"0x{status:08X}"
+            self.result.update(self.decode_status_register(status))
+        result1 = self.result.copy()
+        result1["started"] = False   # indicated OK, no problem
+        return result1
 
     def read_serial_number(self) -> str | None:
         """Read the ASCII serial number from the SPS30."""

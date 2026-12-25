@@ -47,9 +47,9 @@ The integration creates one **device** with the sensor, buttons and binary senso
 | **clear_status_register** | Button to clear status register |
 | **reset** | Button to reset sps30 |
 | **v_Status_register** | Value from status register |
-| **Fan_speed_warning** | Warning from status register |
-| **Laser_error** | Error from status register |
-| **Fan_error** | Error from status register |
+| **fan_speed_warning** | Warning from status register |
+| **laser_error** | Error from status register |
+| **fan_error** | Error from status register |
 
 ## Wiring
 Sensor
@@ -99,6 +99,11 @@ Scan for the device:
 Expected address for SPS30: **0x69**.
 
 ## versioning
+
+### Version 1.1.0  December 2026
+ * added sensor-stop button
+ * fixed changing interval
+ * update for typos
 
 ### Version 1.0.1.  December 2026
  * update for typos
